@@ -4,10 +4,25 @@
 
 AIRobot detects unusual changes in the way an industrial drill runs. It compares the drill's speed and bit friction with the temperatures of the bit and the coolant. If the readings look abnormal for three minutes in a row, AIRobot flags the drill for inspection.
 
-You can [run the example locally](#replay-the-shift) with the [recording and ONNX models from the 2020 project](docs/MIGRATION.md). The recording covers 9 hours and 36 minutes of simulated drilling.
+The [recording and ONNX models from the 2020 project](docs/MIGRATION.md) cover 9 hours and 36 minutes of simulated drilling. You can replay the shift in the cockpit or [from a terminal](#replay-the-shift).
 
-> [!NOTE]
-> The local example writes the proposed work order to a JSON file. It doesn't connect to a machine or require a cloud account.
+## Control cockpit
+
+On Windows, install Python 3.12 and double-click [`AIRobot.cmd`](AIRobot.cmd) in the project folder. The cockpit opens in your browser at `http://127.0.0.1:8727`. On first use, select **Local** and **Run setup**. Once the five steps are complete, you'll see **Recalculate scores** in its place.
+
+[![Local cockpit showing drill-01 at 02:18 UTC, with a score of 1.136 after three minutes above the 0.9 threshold.](docs/images/cockpit-local.png)](docs/images/cockpit-local.png)
+
+Select **Inspect incident** to jump to 02:18. Switch from **ONNX score** to **Bit friction** or **Drill temperature** to see what changed over the same minutes. **Sample order** opens the proposed work order as a local JSON file.
+
+| Control | What it does in Local mode |
+| --- | --- |
+| **Start** | Plays 1, 5 or 20 recorded minutes per second. |
+| **Stop** | Pauses at the current minute. Press Start to resume. |
+| **Reset** | Rewinds to midnight. The scores and sample order stay on disk. |
+
+**Online** is a preview. **Generate local preview** writes the gateway and Fabric configuration files on your PC using example settings. The controls marked **To build** are disabled. Neither mode connects to a robot or deploys cloud resources.
+
+[View the Online screen](docs/images/cockpit-online.png) · [Setup and troubleshooting](docs/INSTALLATION.md#local-console)
 
 ## Architecture
 
@@ -118,7 +133,7 @@ The [sample asset register](samples/assets.json) lists `drill-01` as critical, s
 
 ## Replay the shift
 
-From the repository root, with the .NET 10 SDK and Python 3.12:
+The terminal example writes to `.local/`, separate from the cockpit's `.local/console/` directory. Run these commands from the repository root with the .NET 10 SDK and Python 3.12:
 
 ```console
 dotnet restore AIRobot.slnx --locked-mode

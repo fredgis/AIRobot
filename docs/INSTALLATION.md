@@ -2,6 +2,18 @@
 
 You'll need a network connection to clone the repo and download the packages. Once they're on disk, you can disconnect and run the entire example. Run the commands below from the repository root.
 
+## Local console
+
+On Windows, install Python 3.12 with `python` on your PATH and double-click `AIRobot.cmd` in the project folder. Alternatively run `python -m tools.console` from the repository root. Open `http://127.0.0.1:8727` if the browser doesn't open automatically.
+
+In **Local**, select **Run setup**. On Windows x64 the console downloads and verifies a private .NET 10 SDK if needed (about 290 MiB). On other systems install the SDK first. The console restores the locked packages, compiles the gateway, scores the recording and prepares a sample work order. If a step fails, check the run log before retrying. The five steps describe this PC only.
+
+**Start** plays the recording at the selected speed. **Stop** holds the current minute. **Reset** rewinds to midnight without deleting results or changing a work order. **Inspect incident** shows the three high scores that triggered review. Switch signals to compare the drill and coolant temperatures over the same interval. **Recalculate scores** reruns the gateway against the existing journal. It reuses sealed minutes.
+
+**Online** previews the proposed site. **Generate local preview** runs the plan renderer with the example settings and writes five files under `.local/console/plan`. It never signs in, checks a tenant or deploys resources. **To build** marks missing integrations. The remote controls are disabled.
+
+Console files stay in `.local/console`, separate from the command-line example. The launcher reopens a running console. Press Ctrl+C in the terminal that started it to stop the server.
+
 ## Prerequisites
 
 | Tool | Needed for |
