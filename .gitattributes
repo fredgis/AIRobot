@@ -1,0 +1,5 @@
+* text=auto eol=lf
+*.csv -text whitespace=cr-at-eol
+*.onnx binary
+*.png binary
+*.drawio text eol=lf

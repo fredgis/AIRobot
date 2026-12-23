@@ -1,0 +1,5 @@
+ScoredWindows(ago(4h), now())
+| mv-expand point = samples
+| summarize drillingTemperature = avg(toreal(point[0])) by windowStart, robotId
+| order by windowStart asc
+| render timechart

@@ -1,0 +1,7 @@
+{
+  "incidentId": "drill-01-201001010216",
+  "responses": [
+    { "actor": "sample-plant-supervisor", "approved": true, "at": "2010-01-01T02:23:00Z" },
+    { "actor": "sample-manufacturer", "approved": true, "at": "2010-01-01T02:28:00Z" }
+  ]
+}

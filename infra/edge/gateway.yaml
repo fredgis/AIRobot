@@ -1,0 +1,63 @@
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: airobot-state
+spec:
+  accessModes: [ReadWriteOnce]
+  resources:
+    requests:
+      storage: 10Gi
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: airobot-gateway
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels: {app: airobot-gateway}
+  template:
+    metadata:
+      labels: {app: airobot-gateway}
+    spec:
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1654
+        runAsGroup: 1654
+        fsGroup: 1654
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: gateway
+          image: "${gatewayImage}"
+          args: [edge]
+          env:
+            - {name: AIROBOT_MQTT_HOST, value: "${brokerHost}"}
+            - {name: AIROBOT_MQTT_CLIENT_ID, value: "${clientId}"}
+            - {name: AIROBOT_TLS_DIR, value: /run/airobot}
+            - {name: AIROBOT_STATE_DIR, value: /state}
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: [ALL]
+          resources:
+            requests: {cpu: 100m, memory: 128Mi}
+            limits: {cpu: '1', memory: 512Mi}
+          volumeMounts:
+            - {name: state, mountPath: /state}
+            - {name: tls, mountPath: /run/airobot, readOnly: true}
+            - {name: scratch, mountPath: /tmp}
+      volumes:
+        - name: state
+          persistentVolumeClaim:
+            claimName: airobot-state
+        - name: tls
+          secret:
+            secretName: airobot-client-tls
+            defaultMode: 0440
+        - name: scratch
+          emptyDir: {sizeLimit: 64Mi}

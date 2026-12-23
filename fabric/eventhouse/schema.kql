@@ -1,0 +1,41 @@
+.create-merge table RobotWindows (
+    schemaVersion:long, eventId:string, robotId:string, windowStart:datetime,
+    modelVersion:string, score:real, threshold:real, streak:long, episodeId:string, samples:dynamic
+)
+
+.create-or-alter table RobotWindows ingestion json mapping 'RobotWindowJson'
+'['
+'{"column":"schemaVersion","Properties":{"Path":"$.schemaVersion"}},'
+'{"column":"eventId","Properties":{"Path":"$.eventId"}},'
+'{"column":"robotId","Properties":{"Path":"$.robotId"}},'
+'{"column":"windowStart","Properties":{"Path":"$.windowStart"}},'
+'{"column":"modelVersion","Properties":{"Path":"$.modelVersion"}},'
+'{"column":"score","Properties":{"Path":"$.score"}},'
+'{"column":"threshold","Properties":{"Path":"$.threshold"}},'
+'{"column":"streak","Properties":{"Path":"$.streak"}},'
+'{"column":"episodeId","Properties":{"Path":"$.episodeId"}},'
+'{"column":"samples","Properties":{"Path":"$.samples"}}'
+']'
+
+.create-or-alter function with (folder='AIRobot') ScoredWindows(fromUtc:datetime, untilUtc:datetime) {
+    RobotWindows
+    | where windowStart >= fromUtc and windowStart < untilUtc
+    | extend fingerprint = tostring(pack_array(schemaVersion, robotId, windowStart, modelVersion, score, threshold, streak, episodeId, samples))
+    | summarize copies=make_set(fingerprint, 2), take_any(*) by eventId
+    | where array_length(copies) == 1
+    | where schemaVersion == 1 and array_length(samples) == 60 and isnotempty(modelVersion)
+    | where score >= 0 and isfinite(score) and threshold > 0 and isfinite(threshold)
+    | where windowStart == bin(windowStart, 1m) and robotId matches regex @'^[a-z0-9][a-z0-9-]{0,47}$'
+    | where eventId == strcat(robotId, '-', format_datetime(windowStart, 'yyyyMMddHHmm'))
+    | project eventId, robotId, windowStart, modelVersion, score, threshold, streak, episodeId, samples
+}
+
+.create-or-alter function with (folder='AIRobot') MaintenanceIncidents(fromUtc:datetime, untilUtc:datetime) {
+    ScoredWindows(fromUtc - 2m, untilUtc)
+    | where streak between (1 .. 3) and score >= threshold
+    | extend onset = datetime_add('minute', toint(1 - streak), windowStart)
+    | where episodeId == strcat(robotId, '-', format_datetime(onset, 'yyyyMMddHHmm'))
+    | summarize minutes=count(), arg_max(streak, eventId, windowStart, score) by incidentId=episodeId, robotId, modelVersion, threshold
+    | where minutes == 3 and streak == 3 and windowStart >= fromUtc
+    | project incidentId, eventId, robotId, windowStart, modelVersion, score, threshold
+}

@@ -1,0 +1,4 @@
+ScoredWindows(ago(1h), now())
+| summarize arg_max(windowStart, score, threshold, streak, modelVersion) by robotId
+| extend state = case(windowStart < ago(5m), 'Stale', streak >= 3, 'Investigate', streak > 0, 'Watch', 'Nominal')
+| order by score desc

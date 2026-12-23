@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="2073" height="455" viewBox="0 0 2073 455" role="img" aria-labelledby="title description">
+  <title id="title">AIRobot 2027</title>
+  <desc id="description">Predictive maintenance with Microsoft Fabric. A drilling robot, sensor trace and approved work order on three connected platforms.</desc>
+  <defs>
+    <radialGradient id="aura"><stop stop-color="#007869" stop-opacity=".44"/><stop offset="1" stop-color="#013734" stop-opacity="0"/></radialGradient>
+    <linearGradient id="side" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#068E82"/><stop offset=".45" stop-color="#14BFAC"/><stop offset=".5" stop-color="#05A397"/><stop offset=".52" stop-color="#036F70"/><stop offset="1" stop-color="#035257"/></linearGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2=".88" y2="1"><stop stop-color="#63F6D2"/><stop offset=".42" stop-color="#0DB2A5"/><stop offset="1" stop-color="#126C79"/></linearGradient>
+    <linearGradient id="edge" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#DAFFEE"/><stop offset=".5" stop-color="#62EED0"/><stop offset="1" stop-color="#12B5A5"/></linearGradient>
+    <linearGradient id="dark" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#117E80"/><stop offset="1" stop-color="#01353F"/></linearGradient>
+    <linearGradient id="metal" x1="0" y1="0" x2="1" y2=".25"><stop stop-color="#F3FFF7"/><stop offset=".4" stop-color="#A7F8D7"/><stop offset=".72" stop-color="#51D9C0"/><stop offset="1" stop-color="#0C918D"/></linearGradient>
+    <linearGradient id="drum"><stop stop-color="#127F7D"/><stop offset=".16" stop-color="#48D8BD"/><stop offset=".4" stop-color="#0CBCAD"/><stop offset=".8" stop-color="#078881"/><stop offset="1" stop-color="#005C67"/></linearGradient>
+    <filter id="soft" x="-40%" y="-80%" width="180%" height="260%"><feGaussianBlur stdDeviation="10"/></filter>
+    <g id="slab">
+      <path d="M-155 0v21q0 7 10 12L-13 96q13 6 26 0l132-63q10-5 10-12V0Z" fill="url(#side)"/>
+      <path d="M-145-10-13-73Q0-79 13-73L145-10Q164 0 145 10L13 73Q0 79-13 73L-145 10Q-164 0-145-10Z" stroke="url(#edge)" stroke-width="2" fill="url(#glass)"/>
+      <path d="M-130-1-9-59Q0-63 9-59L130-1Q134 1 128 4L9 61Q0 65-9 61L-128 4Q-134 1-130-1Z" fill="url(#dark)" opacity=".53"/>
+      <path d="M-138 21-20 78" stroke="#77FCE0" stroke-linecap="round" opacity=".55" stroke-width="2"/>
+      <path d="M104 45l16-8m8-4 7-3" stroke="#86FFDD" stroke-linecap="round" stroke-width="3"/>
+    </g>
+    <g id="platform">
+      <ellipse cy="76" rx="136" ry="42" fill="#012829" filter="url(#soft)"/>
+      <use xlink:href="#slab" y="29" opacity=".6"/>
+      <use xlink:href="#slab"/>
+      <ellipse rx="77" ry="29" fill="#023E40" opacity=".72" filter="url(#soft)"/>
+    </g>
+    <g id="database">
+      <path d="M-80 0v36a80 29 0 0 0 160 0V0Z" fill="url(#drum)"/>
+      <ellipse rx="80" ry="29" fill="url(#glass)" stroke="#83F9D6" stroke-width="1.7"/>
+      <path d="M-78 37A78 27 0 0 0 78 37" fill="none" stroke="#39D7BE" stroke-width="2"/>
+      <circle cx="53" cy="38" r="3" fill="#C6FFEA"/><circle cx="64" cy="33" r="3" fill="#7BFCE1"/>
+    </g>
+    <g id="pivot">
+      <circle cx="9" cy="3" r="28" fill="#075563"/>
+      <circle r="28" fill="url(#metal)" stroke="#8EFADB" stroke-width="2"/>
+      <circle r="19" fill="url(#dark)"/><circle r="11" fill="url(#glass)"/><circle r="5" fill="#D8FFF1"/>
+    </g>
+  </defs>
+  <path d="M0 0H2073V455H0Z" fill="#023835"/>
+  <ellipse cx="1490" cy="248" rx="760" ry="350" fill="url(#aura)"/>
+  <g font-family="Segoe UI, Arial, sans-serif">
+    <text x="103" y="212" fill="white" font-weight="700" font-size="130" letter-spacing="-5">AIRobot <tspan fill="#8FF7D6">2027</tspan></text>
+    <text x="107" y="303" fill="#EBFFF9" font-size="50" font-weight="400">Predictive maintenance</text>
+    <text x="107" y="372" fill="#EBFFF9" font-size="50" font-weight="400">with Microsoft Fabric</text>
+  </g>
+  <g fill="none" stroke="#5DE4C6" stroke-width="3" stroke-dasharray="4 10" stroke-linecap="round">
+    <path d="M1170 277H1800"/>
+    <path opacity=".45" d="M1120 272l185 89h340l175-84"/>
+  </g>
+  <path d="M1292 267l12 10-12 10m365-20 12 10-12 10" fill="none" stroke="#A2FFE1" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <g transform="translate(1103,272)">
+    <use xlink:href="#platform"/>
+    <g transform="translate(-36,-17)">
+      <path d="M-56 3v15a56 20 0 0 0 112 0V3Z" fill="url(#drum)"/><ellipse cy="3" rx="56" ry="20" fill="url(#metal)"/>
+      <path d="M-40 3l10-42h60L40 3A41 14 0 0 1-40 3Z" fill="url(#drum)"/>
+      <path d="M-11-16-68-122-31-141 30-41 22-18Z" fill="#045964"/>
+      <path d="M-17-17-68-120-40-137 10-37Z" fill="url(#metal)"/>
+      <path d="M-32-83-6-36" stroke="#02877E" stroke-width="7" stroke-linecap="round"/>
+      <path d="M-48-150 54-190Q71-197 81-183L126-135 95-109 57-144-38-105Z" fill="#085963"/>
+      <path d="M-56-151 51-194Q66-199 75-189L112-145 88-119 51-151-43-112Z" fill="url(#metal)"/>
+      <path d="M-27-150 43-179" stroke="#F1FFFC" stroke-width="5" stroke-linecap="round"/>
+      <path d="M-19-143 36-165" stroke="#15AAA3" stroke-width="6" stroke-linecap="round"/>
+      <use xlink:href="#pivot" transform="translate(-52,-131)"/>
+      <use xlink:href="#pivot" transform="translate(-5,-34) scale(1.18)"/>
+      <path d="M84-123h40v42l-9 15H93l-9-15Z" fill="url(#drum)"/>
+      <path d="M84-91q20 9 40 0v10q-20 9-40 0Z" fill="#BCFFE0"/>
+      <use xlink:href="#pivot" transform="translate(99,-128) scale(.81)"/>
+      <path d="M99-66h10v41l-5 7-5-7Z" fill="#D8FFF5"/>
+      <path d="M98-53l12-7m-12 19 12-7m-12 19 12-7" stroke="#139E95" stroke-width="3"/>
+      <path d="M73 17l31-14 31 14-31 14Z" fill="#91FFE0"/><path d="M73 17v9l31 15V31Zm62 0v9l-31 15V31Z" fill="url(#side)"/>
+    </g>
+  </g>
+  <g transform="translate(1481,272)">
+    <use xlink:href="#platform"/>
+    <use xlink:href="#database" y="-48"/><use xlink:href="#database" y="-91"/><use xlink:href="#database" y="-134"/>
+    <ellipse cy="-134" rx="62" ry="20" fill="#B2FFE2" opacity=".54"/>
+    <path d="M-106-79h203q13 0 13 13V3q0 13-13 13h-203q-13 0-13-13v-69q0-13 13-13Z" fill="#023F49" opacity=".94" stroke="#36DCC8" stroke-width="3"/>
+    <path d="M-101-30h32l10-11 15 13 15-4 12-27L1-1l14-35 10 6h18l11-18 13 19h24" stroke="#91FFDC" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    <circle cx="91" cy="-29" r="6" fill="#F1FFF7"/>
+  </g>
+  <g transform="translate(1856,272)">
+    <use xlink:href="#platform"/>
+    <g transform="translate(-76,-159) skewY(-14)">
+      <rect x="7" y="4" width="140" height="186" rx="12" fill="#044E55"/>
+      <rect width="140" height="186" rx="12" fill="url(#glass)" stroke="#70F4D8" stroke-width="2"/>
+      <rect x="10" y="10" width="120" height="164" rx="6" fill="url(#metal)"/>
+      <path d="M42-2h15a14 14 0 0 1 28 0h15v22H42Z" fill="url(#dark)"/>
+      <circle cx="71" cy="-2" r="5" fill="#97F4DB"/>
+      <path d="M29 48h78M29 61h55" stroke="#056362" stroke-width="6" stroke-linecap="round"/>
+      <path d="M50 89h56M50 111h56M50 133h42" stroke="#0A9187" stroke-width="5" stroke-linecap="round"/>
+      <path d="M25 87l5 5 9-12m-14 29 5 5 9-12m-14 29 5 5 9-12" fill="none" stroke="#03716E" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <circle cx="56" cy="-28" r="50" fill="#034952"/><circle cx="51" cy="-34" r="50" fill="url(#glass)" stroke="#A9FFDF" stroke-width="3"/>
+    <path d="M25-31l17 17L76-55" fill="none" stroke="white" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>
