@@ -4,18 +4,31 @@
 
 AIRobot detects unusual changes in the way an industrial drill runs. It compares the drill's speed and bit friction with the temperatures of the bit and the coolant. If the readings look abnormal for three minutes in a row, AIRobot flags the drill for inspection.
 
-You can [run the example locally](#replay-the-shift) with the [recording and ONNX models from the 2020 project](docs/MIGRATION.md). The recording covers 9 hours and 36 minutes of simulated drilling.
+The recording covers 9 hours and 36 minutes of simulated drilling. You can replay it with the original ONNX models from 2020.
 
-> [!NOTE]
-> The local example writes the proposed work order to a JSON file. It doesn't connect to a machine or require a cloud account.
+## Control cockpit
+
+On Windows, install Python 3.12 and double-click `AIRobot.cmd` in the project folder. Select **Local** and **Run setup**. When the five steps finish, press **Start**.
+
+![The local cockpit shows drill-01 at 02:18 UTC with a score of 1.136.](docs/images/cockpit/local.png)
+
+Select **Inspect incident** to jump to 02:18. Switch from **ONNX score** to **Bit friction** or **Drill temperature** to see what changed over the same minutes. **Sample order** opens the proposed work order as a local JSON file.
+
+| Control | What it does in Local mode |
+| --- | --- |
+| **Start** | Plays 1, 5 or 20 recorded minutes per second. |
+| **Stop** | Pauses at the current minute. Press Start to resume. |
+| **Reset** | Rewinds to midnight. The scores and sample order stay on disk. |
+
+**Online** is a preview. **Generate local preview** writes the gateway and Fabric configuration files on your PC using example settings. The controls marked **To build** are disabled. Neither mode connects to a robot or deploys cloud resources.
+
+[Installation guide](docs/INSTALLATION.md) · [Documentation](docs/README.md)
 
 ## Architecture
 
 The gateway runs the model on site. If the factory loses its internet connection, scoring continues and the queued results go to Microsoft Fabric when the link returns. The diagram shows the proposed setup for a fleet of robots. Dynamics 365 Field Service handles maintenance jobs. Only the plant controller operates the drill.
 
-[![AIRobot target architecture: the drilling robot feeds a local ONNX gateway, Microsoft Fabric detects persistent drift, and maintenance reports feed the next model.](docs/images/architecture.png)](docs/images/architecture.png)
-
-[Overview](docs/images/overview.png) · [Editable draw.io file](docs/diagrams/AIRobot-2027.drawio) · [Architecture guide](docs/ARCHITECTURE.md)
+![AIRobot target architecture: the drilling robot feeds a local ONNX gateway, Microsoft Fabric detects persistent drift, and maintenance reports feed the next model.](docs/images/architecture.png)
 
 ## How AIRobot detects an anomaly
 
@@ -114,16 +127,16 @@ The score stayed high for another 64 minutes. That accounts for all 69 minutes a
 
 The incident ID, `drill-01-201001010216`, records when the run began. The alert refers to 02:18, the minute that confirmed it. If Activator sends the alert twice, Power Automate uses the ID to find the existing case.
 
-The [sample asset register](samples/assets.json) lists `drill-01` as critical, so the plant supervisor and the manufacturer both have to approve the work. After the inspection, the technician records the fault or marks the alert as a false alarm.
+The sample asset register lists `drill-01` as critical, so the plant supervisor and the manufacturer both have to approve the work. After the inspection, the technician records the fault or marks the alert as a false alarm.
 
 ## Replay the shift
 
-From the repository root, with the .NET 10 SDK and Python 3.12:
+The terminal example writes to `.local/`, separate from the cockpit's `.local/console/` directory. Run these commands from the repository root with the .NET 10 SDK and Python 3.12:
 
 ```console
 dotnet restore AIRobot.slnx --locked-mode
 dotnet run -c Release --project src/AIRobot --no-restore -- replay
-python -m maintenance.review samples/approve.json
+python -m maintenance.review data/samples/approve.json
 ```
 
 Open `.local/incidents.jsonl` first. Its single entry points to the 02:18 window in `.local/windows.jsonl`, which holds all 576 scores. The file under `.local/reviews/` includes the readings for 02:16 through 02:18, both approvals and the proposed Field Service request.
@@ -131,18 +144,4 @@ Open `.local/incidents.jsonl` first. Its single entry points to the 02:18 window
 > [!TIP]
 > Run the last two commands again. `0 new` means the gateway recognized the recording. `unchanged` means the same decision was already on file.
 
-## Module guides
-
-| Module | What to look for |
-| --- | --- |
-| [01 · Factory](docs/01-factory.md) | The same second of drilling as a CSV row and an OPC UA message. |
-| [02 · Gateway](docs/02-edge.md) | What SQLite saves if the gateway restarts halfway through a minute. |
-| [03 · Microsoft Fabric](docs/03-fabric.md) | The KQL that stops a duplicate delivery counting as another minute. |
-| [04 · Maintenance](docs/04-maintenance.md) | The difference between a refusal and a missing signature. |
-| [05 · Model delivery](docs/05-model-delivery.md) | How to compare a candidate model with the original on the same recording. |
-
-For a live plant, start with the [site prerequisites](docs/INSTALLATION.md#site-prerequisites). The replay uses local files in place of Fabric and the approval flow.
-
-[Installation](docs/INSTALLATION.md) · [Operations](docs/OPERATIONS.md) · [What changed since 2020](docs/MIGRATION.md) · [All guides](docs/README.md)
-
-[Contribute](docs/CONTRIBUTING.md) · [Report a bug](https://github.com/fredgis/AIRobot/issues/new) · [Security](docs/SECURITY.md) · [MIT license](LICENSE)
+[Contributing](docs/CONTRIBUTING.md) · [MIT license](LICENSE)

@@ -1,2 +1,0 @@
-MaintenanceIncidents(datetime(2010-01-01), datetime(2010-01-02))
-| where robotId == 'drill-01'

@@ -6,17 +6,17 @@ If a dispatcher has already assigned a technician, a second copy of the alert sh
 
 ## Compare two decisions offline
 
-Run the [recording](INSTALLATION.md#run-the-reference-case) first. The assets, approver names and GUIDs in `samples` are fictional. The [review processor](../maintenance/review.py) does not authenticate humans or transmit HTTP requests.
+Run the [recording](INSTALLATION.md#run-the-reference-case) first. The assets, approver names and GUIDs in `data/samples` are fictional. The [review processor](../maintenance/review.py) does not authenticate humans or transmit HTTP requests.
 
 ```console
-python -m maintenance.review samples/approve.json
-python -m maintenance.review samples/approve.json
-python -m maintenance.review samples/reject.json --out .local/rejected
+python -m maintenance.review data/samples/approve.json
+python -m maintenance.review data/samples/approve.json
+python -m maintenance.review data/samples/reject.json --out .local/rejected
 ```
 
 Inspect `drill-01-201001010216.json` under `.local/reviews` and `.local/rejected`. Both include the original three 60 × 4 windows, model version, threshold and timestamped votes. Only the approved record contains a proposed Field Service request. The tool writes a complete file under a temporary name, then creates a hard link to the final name. An identical retry returns `unchanged`. A conflicting decision fails without overwriting anything.
 
-Try a negative case: remove the manufacturer's response in a **local copy** of [approve.json](../samples/approve.json). The [asset policy](../samples/assets.json) marks this drill critical. One affirmative vote cannot authorize the order. A rejection, however, can end the review immediately.
+Try a negative case: remove the manufacturer's response in a **local copy** of [approve.json](../data/samples/approve.json). The [asset policy](../data/samples/assets.json) marks this drill critical. One affirmative vote cannot authorize the order. A rejection, however, can end the review immediately.
 
 > [!IMPORTANT]
 > Local files are editable by anyone who controls the computer. The hard link protects against concurrent writers, not an administrator. Production approvals require authenticated identities, and immutable retention requires a separately locked storage policy.

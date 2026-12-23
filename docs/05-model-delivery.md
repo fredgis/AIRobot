@@ -17,7 +17,7 @@ The [Python reference](../ml/verify.py) verifies both file digests, loads each m
 
 ## Join feedback without counting the same fault twice
 
-Open [ReviewAndTrain.ipynb](../fabric/notebooks/ReviewAndTrain.ipynb) in Jupyter from the repository root or its notebook directory. With the default parameters it reads `.local/windows.jsonl` and [one fictional service report](../samples/feedback.jsonl). It needs no Fabric session. The expected summary is:
+Open [ReviewAndTrain.ipynb](../fabric/notebooks/ReviewAndTrain.ipynb) in Jupyter from the repository root or its notebook directory. With the default parameters it reads `.local/windows.jsonl` and [one fictional service report](../data/samples/feedback.jsonl). It needs no Fabric session. The expected summary is:
 
 ```text
 {'confirmed': 1, 'falseAlarm': 0, 'unreviewed': 0}

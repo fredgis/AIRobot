@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AIRobot 2027 | Operator station</title>
+<script>
+  (() => {
+    const param = new URLSearchParams(window.location.search).get("scoutTheme");
+    const theme =
+      param || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    document.documentElement.setAttribute("data-theme", theme);
+  })();
+  document.documentElement.setAttribute('data-theme','light');
+</script>
+<style>
+:root {
+  color-scheme: light;
+  --cp-bg: #f7f4ef;
+  --cp-bg-elevated: #fcfbf8;
+  --cp-surface: #ffffff;
+  --cp-surface-soft: #f5f5f5;
+  --cp-border: #dedede;
+  --cp-border-strong: #919191;
+  --cp-text: #242424;
+  --cp-text-muted: #5c5c5c;
+  --cp-text-soft: #6f6f6f;
+  --cp-accent: #b11f4b;
+  --cp-accent-hover: #9a1a41;
+  --cp-accent-soft: rgba(177, 31, 75, 0.08);
+  --cp-accent-fg: #ffffff;
+  --cp-success: #16a34a;
+  --cp-danger: #dc2626;
+  --cp-warning: #f59e0b;
+  --cp-link: #0078d4;
+  --cp-shadow: 0 18px 48px rgba(0, 0, 0, 0.12);
+  --cp-overlay: rgba(255, 255, 255, 0.8);
+  --cp-panel: rgba(255, 255, 255, 0.86);
+  --cp-panel-strong: rgba(255, 255, 255, 0.96);
+  --cp-sheen: rgba(255, 255, 255, 0.55);
+  --cp-highlight: rgba(177, 31, 75, 0.12);
+}
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --cp-bg: #3d3b3a;
+  --cp-bg-elevated: #343231;
+  --cp-surface: #292929;
+  --cp-surface-soft: #2e2e2e;
+  --cp-border: #474747;
+  --cp-border-strong: #5f5f5f;
+  --cp-text: #dedede;
+  --cp-text-muted: #919191;
+  --cp-text-soft: #b0b0b0;
+  --cp-accent: #fd8ea1;
+  --cp-accent-hover: #fb7b91;
+  --cp-accent-soft: rgba(253, 142, 161, 0.14);
+  --cp-accent-fg: #1a1a1a;
+  --cp-success: #4ade80;
+  --cp-danger: #f87171;
+  --cp-warning: #fbbf24;
+  --cp-link: #4da6ff;
+  --cp-shadow: 0 18px 48px rgba(0, 0, 0, 0.32);
+  --cp-overlay: rgba(41, 41, 41, 0.88);
+  --cp-panel: rgba(41, 41, 41, 0.72);
+  --cp-panel-strong: rgba(41, 41, 41, 0.96);
+  --cp-sheen: rgba(255, 255, 255, 0.04);
+  --cp-highlight: rgba(253, 142, 161, 0.12);
+}
+*{box-sizing:border-box} [hidden]{display:none!important}
+body{margin:0;background:var(--cp-surface-soft);color:var(--cp-text);font:15px/1.45 'Segoe UI',Aptos,Calibri,-apple-system,BlinkMacSystemFont,sans-serif;--mono:Consolas,'Courier New',Courier,monospace}
+header{background:var(--cp-surface);border-bottom:1px solid var(--cp-border-strong)}nav,main{width:min(96%,1480px);margin:auto}
+nav,.row,.controls,.head,.item,.links{display:flex;gap:12px;align-items:center;flex-wrap:wrap}nav{min-height:70px;gap:24px;padding:8px 0}nav b{font-size:22px;letter-spacing:-1px}nav b:before{content:'';display:inline-block;width:23px;height:19px;background:repeating-linear-gradient(115deg,var(--cp-text) 0 4px,var(--cp-surface) 4px 7px);margin-right:10px}
+.push{margin-left:auto}.mono,.head,.num,small,pre,output,.state{font:14px/1.4 var(--mono)}small,.state{font-size:12px;letter-spacing:.6px}small,p,.sub{color:var(--cp-text-muted)}h1,h2,p{margin:0}h1{font-size:29px;font-weight:600;letter-spacing:-.9px}.top{padding:20px 0}.chip{display:inline-block;width:9px;height:9px;background:var(--cp-border-strong);margin-right:8px}.ready{background:var(--cp-success)}a{color:var(--cp-text);text-underline-offset:4px}
+button,select{min-height:44px;font:600 14px 'Segoe UI',sans-serif;color:var(--cp-text);padding:8px 16px;border:1px solid var(--cp-border-strong);border-radius:3px;background:var(--cp-surface);cursor:pointer}button:hover:enabled,select:hover{box-shadow:inset 0 0 0 1px var(--cp-text)}button:disabled{cursor:default;color:var(--cp-text-soft);background:var(--cp-surface-soft);border-color:var(--cp-border)}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--cp-warning)}button[aria-pressed=true],.primary:enabled{background:var(--cp-text);color:var(--cp-surface);border-color:var(--cp-text)}nav .row{gap:0}nav button{min-width:104px;border-radius:0;text-transform:uppercase;font: bold 14px var(--mono)}
+.grid{display:grid;grid-template-columns:minmax(340px,1fr) minmax(0,2fr);gap:14px}section{min-width:0;background:var(--cp-surface);border:1px solid var(--cp-border-strong)}.head{padding:10px 16px;background:var(--cp-surface-soft);border-bottom:1px solid var(--cp-border);text-transform:uppercase;letter-spacing:.8px;font-weight:bold}.head:before{content:'';width:7px;height:7px;border:1px solid var(--cp-border-strong);border-radius:50%}.pad{padding:16px}.item{padding:14px 0;border-bottom:1px solid var(--cp-border);flex-wrap:nowrap}.item b{font-weight:600}.sub{display:block;font-size:13px}.num{color:var(--cp-text-soft)}.state{white-space:nowrap;font-weight:bold}.state:before{content:'';display:inline-block;width:8px;height:8px;margin-right:7px;background:var(--cp-border)}.state.ok:before{background:var(--cp-success)}.state.warn:before{background:var(--cp-warning)}.state.fail:before{background:var(--cp-danger)}.wide{width:100%;margin:16px 0 8px}.meter{display:flex;gap:4px}.meter i{background:var(--cp-border);height:5px;flex:1}.meter .filled{background:var(--cp-success)}.meter .busy{background:var(--cp-warning)}
+.instruments{display:grid;grid-template-columns:1.4fr repeat(3,1fr);border-bottom:1px solid var(--cp-border)}.instruments>div{padding:16px;border-right:1px solid var(--cp-border)}.instruments strong{font: bold 28px var(--mono);display:block}.instruments div:last-child{border:0}.instruments svg{height:76px;width:100%;display:block}.instruments>div:first-child{padding:6px 12px;background:var(--cp-surface-soft)}.controls{gap:8px;padding:14px 16px;border-block:1px solid var(--cp-border);background:var(--cp-surface-soft)}.controls button{box-shadow:0 2px 0 var(--cp-border-strong);font:bold 14px var(--mono);min-width:96px}.controls button:active:enabled{transform:translateY(2px);box-shadow:none}.controls button:enabled:first-child{border-left:5px solid var(--cp-success)}.controls button:enabled:nth-child(2){border-left:5px solid var(--cp-warning)}.controls button:disabled{box-shadow:none}.controls select{margin-left:auto}.links{gap:16px;font-size:14px;padding-top:12px}select{max-width:100%}canvas{width:100%;height:194px;display:block;cursor:crosshair}input{width:100%;accent-color:var(--cp-text);margin:8px 0}output{font-weight:bold}.notice{padding:12px 16px;background:var(--cp-bg);border-left:4px solid var(--cp-warning)}#error:not(:empty){padding:12px;border:1px solid var(--cp-danger);margin-bottom:16px;overflow-wrap:anywhere}.log{margin:14px 0 24px}pre{max-height:155px;margin:0;padding:14px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px}.files{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.files a{display:block;border:1px solid var(--cp-border);padding:12px;overflow-wrap:anywhere;text-decoration:none}.files a:hover{border-color:var(--cp-text)}.files small{display:block}#remote .item{padding:11px 0}#remote h2{font-size:18px;margin:14px 0}#remote .controls button{min-width:0}#remote .controls{gap:8px}#mode{letter-spacing:1px}#details{font:13px var(--mono);margin-top:12px;overflow-wrap:anywhere}
+@media(max-width:960px){.grid{grid-template-columns:1fr}nav{gap:12px}.instruments strong{font-size:24px}}
+@media(max-width:620px){nav .row{order:4;width:100%}nav button{flex:1}nav a{display:none}.grid{gap:10px}.instruments{grid-template-columns:1fr 1fr}.instruments>div{padding:10px}.pad{padding:12px}.controls button{min-width:0;flex:1;padding:8px}.controls select{margin:0}.head{font-size:12px}.top{padding:12px 0}.top .push{margin:0}.item{gap:8px}.state{font-size:11px}.files{grid-template-columns:1fr}#focus{margin:0}h1{font-size:25px}}
+@media(max-width:480px){#remote .item>div{min-width:0;overflow-wrap:anywhere}#remote .item{gap:5px}#remote .num{display:none}#future{display:grid;grid-template-columns:repeat(2,1fr)}}
+</style></head><body>
+<header><nav><b>AIRobot 2027</b><div class="row" aria-label="Operating mode"><button id="local" aria-pressed="true">Local</button><button id="online" aria-pressed="false">Online</button></div><span class="push mono"><i class="chip" id="led"></i><span id="network">Connecting</span></span><a href="/architecture.png" target="_blank">Architecture</a></nav></header>
+<main><div class="top row"><div><small id="mode">STATION 01 / SIMULATOR</small><h1 id="title">Drill test bench</h1></div><p class="push" id="context">Recorded shift · 01 Jan 2010 · UTC</p></div>
+<div role="alert" id="error"></div>
+<div id="bench" class="grid">
+<section><div class="head">Local setup <span id="count" class="push"></span></div><div class="pad"><div id="bar" class="meter"></div><div id="steps"></div><button class="primary wide" id="go" disabled>Run setup</button><p id="help"></p><div id="details"></div><div id="outputs" class="links"></div></div></section>
+<section><div class="head">DRILL-01 / Playback <span class="state push" id="runState" aria-live="polite">Idle</span></div>
+<div class="instruments"><div><svg viewBox="0 0 170 110" aria-label="Drilling cell" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"><path d="M6 102h154M10 94h82v8H10zM24 94l9-18h34l10 18M38 69L14 29l19-8 23 40M29 15l72-8 26 23-10 15-23-17-62 9Z" fill="var(--cp-border)"/><g fill="var(--cp-surface)"><circle cx="24" cy="26" r="14"/><circle cx="50" cy="69" r="18"/><circle cx="122" cy="38" r="13"/></g><circle cx="50" cy="69" r="8"/><circle cx="24" cy="26" r="5"/><circle cx="122" cy="38" r="5"/><path d="M114 49v12l5 6h6l5-6V49m-8 18v20m-5-10 10-4m-10 10 10-4M98 102V91h50v11M43 23l48-6"/><path stroke-width="1" stroke-dasharray="3 3" d="M80 60h30M81 90h12M85 54v41M149 27v61M140 38h16"/></svg></div>
+<div><small>SHIFT TIME</small><strong id="time">--:--</strong></div><div><small>ONNX SCORE</small><strong id="score">--</strong></div><div><small>HIGH STREAK</small><strong id="streak">--</strong></div></div>
+<div class="pad"><div class="row"><select id="signal" aria-label="Signal"><option>Drill temperature</option><option>Bit friction</option><option>Drill speed</option><option>Coolant temperature</option><option disabled>ONNX score</option></select><button class="push" id="focus" disabled>Inspect incident</button></div>
+<canvas id="chart" aria-label="Minute averages for the selected signal"></canvas><input type="range" aria-label="Playback position" id="cursor" min="0" max="575" value="0"><div class="row"><output id="reading"></output><span class="push state" id="condition">Waiting</span></div></div>
+<div class="controls"><button id="start" disabled>▶ START</button><button id="stop" disabled>■ STOP</button><button id="reset" disabled>↺ RESET</button><select id="speed" aria-label="Playback rate"><option value="1">1 min / sec</option><option value="5" selected>5 min / sec</option><option value="20">20 min / sec</option></select></div>
+<div class="pad"><p id="story">Playback controls affect this recording only.</p></div></section></div>
+<div id="remote" class="grid" hidden>
+<section><div class="head">Remote systems <span class="push state warn">NOT CONNECTED</span></div><div class="pad"><div id="systems"></div><p class="sub" style="margin-top:12px">To build = no remote command or status check yet.</p></div></section>
+<section><div class="head">Site controls <span class="push">PREVIEW ONLY</span></div>
+<div class="notice">No tenant connected. These controls cannot change a site.</div><div class="controls" id="future"></div>
+<div class="pad"><h2>Configuration files</h2><p>Preview the sample settings and templates on this PC. The example IDs and hostnames are placeholders.</p>
+<button id="plan" class="primary wide">Generate local preview</button><div class="files" id="artifacts"></div></div></section></div>
+<section class="log"><div class="head">Local run log <span class="push">PC TIME</span></div><pre id="logs" tabindex="0"></pre></section></main>
+<script>
+const $=id=>document.getElementById(id);
+const steps=[['sdk','Check .NET 10','Install a private SDK if missing'],['restore','Restore packages','Locked NuGet versions'],['build','Build gateway','Release / ONNX Runtime'],['replay','Score the recording','34,560 samples at 1 Hz'],['review','Prepare work order','Simulate both approvals']];
+const systems=[['Azure account','Check tenant and permissions'],['Infrastructure','Compare Bicep with Azure resources'],['Factory gateway','Arc, Kubernetes and MQTT'],['Robot simulator','Start and stop the remote process'],['Microsoft Fabric','Eventstream and Eventhouse'],['Monitoring','Check message age and incidents'],['Model delivery','Track deployed versions'],['Maintenance','Approvals and Field Service']];
+const files={'settings.json':'Sample settings','cloud.bicep':'Registry and storage','forwarding.bicep':'MQTT forwarding','gateway.yaml':'Gateway manifest','eventstream.json':'Eventstream routing','eventstreamProperties.json':'Stream retention','schema.kql':'Eventhouse schema','definition.json':'Fabric definition','activator.kql':'Alert query','fleet.kql':'Fleet status query'};
+const labels={'incidents.jsonl':'Incident','review.json':'Sample order','windows.jsonl':'All scores'};
+let trace=[],state={},remote=false,connected=false,pending=false,timer=null,zoom=false,position=0,lastKey='';
+const limits=()=>zoom?[129,142]:[0,trace.length-1];
+const scores=()=>state.summary?.scores;
+function item(i,title,sub,status,style=''){
+ return `<div class="item"><span class="num">0${i+1}</span><div><b>${title}</b><span class="sub">${sub}</span></div><span class="push state ${style}">${status}</span></div>`;
+}
+$('systems').innerHTML=systems.map(([name,desc],i)=>item(i,name,desc,'TO BUILD')).join('');
+for(const label of ['Check','Deploy','Start','Stop','Reset','Destroy']){
+ const button=document.createElement('button');button.disabled=true;button.textContent=label;button.title='To build';$('future').append(button);
+}
+function setMode(online){
+ pause();remote=online;$('bench').hidden=online;$('remote').hidden=!online;
+ $('local').setAttribute('aria-pressed',String(!online));$('online').setAttribute('aria-pressed',String(online));
+ $('mode').textContent=online?'SITE / AZURE + FABRIC':'STATION 01 / SIMULATOR';
+ $('title').textContent=online?'Remote commissioning':'Drill test bench';
+ $('context').textContent=online?'Local templates only. Remote controls: to build.':'Recorded shift · 01 Jan 2010 · UTC';render();
+}
+function draw(){
+ if(!trace.length||remote)return;
+ const c=$('chart'),w=c.clientWidth,h=c.clientHeight,d=devicePixelRatio,ctx=c.getContext('2d');
+ c.width=w*d;c.height=h*d;ctx.scale(d,d);
+ const color=k=>getComputedStyle(document.body).getPropertyValue('--cp-'+k).trim();
+ const [a,b]=limits(),ix=$('signal').selectedIndex,score=ix===4,values=score?scores():trace.map(r=>r[ix+1]);
+ if(!values)return;
+ const line=values.slice(a,b+1),lo=Math.min(...line,score?0:Infinity),hi=Math.max(...line,score?1.2:-Infinity);
+ const x=i=>48+(i-a)/(b-a)*(w-74),y=v=>h-28-(v-lo)/(hi-lo||1)*(h-48);
+ ctx.font='12px Consolas, monospace';ctx.fillStyle=color('text-muted');ctx.strokeStyle=color('border');
+ for(let i=0;i<=4;i++){
+  const v=lo+(hi-lo)*i/4;ctx.fillText(v.toFixed(hi>100?0:2),0,y(v)+4);ctx.beginPath();ctx.moveTo(48,y(v));ctx.lineTo(w-26,y(v));ctx.stroke();
+  const t=Math.round(a+(b-a)*i/4);ctx.fillText(trace[t][0],x(t)-18,h-5);ctx.beginPath();ctx.moveTo(x(t),12);ctx.lineTo(x(t),h-28);ctx.stroke();
+ }
+ if(scores()){ctx.fillStyle=color('warning');ctx.globalAlpha=.2;ctx.fillRect(x(136),12,x(139)-x(136),h-40);ctx.globalAlpha=1}
+ if(score){ctx.strokeStyle=color('warning');ctx.setLineDash([5,4]);ctx.beginPath();ctx.moveTo(48,y(state.summary.threshold));ctx.lineTo(w-26,y(state.summary.threshold));ctx.stroke();ctx.setLineDash([])}
+ ctx.beginPath();line.forEach((v,i)=>ctx.lineTo(x(a+i),y(v)));ctx.strokeStyle=color('text');ctx.lineWidth=1.7;ctx.stroke();
+ const t=position;ctx.strokeStyle=color('border-strong');ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(x(t),10);ctx.lineTo(x(t),h-28);ctx.stroke();ctx.fillStyle=color('text');ctx.beginPath();ctx.arc(x(t),y(values[t]),5,0,Math.PI*2);ctx.fill();
+ $('cursor').min=a;$('cursor').max=b;$('cursor').value=t;
+ $('time').textContent=trace[t][0];$('score').textContent=scores()?.[t].toFixed(3)??'--';
+ const streak=state.summary?.streaks?.[t];$('streak').textContent=streak==null?'--':streak+' min';
+ $('condition').textContent=streak==null?'UNSCORED':streak>=3?'INCIDENT':streak?'WATCH':'NORMAL';
+ $('condition').className='push state '+(streak?'warn':streak===0?'ok':'');
+ $('reading').textContent=(score?'Error ':'Mean ')+values[t].toLocaleString('en-US',{maximumFractionDigits:3})+(score?' / Threshold '+state.summary.threshold:' / 60 samples');
+ $('story').textContent=zoom?'02:16 to 02:18: three high scores in a row triggered one review. The score measures deviation, not the probability of failure.':scores()?`${trace.length} minutes recorded. ${state.summary.high} above threshold. One incident at 02:16. Reset rewinds the recording.`:'Run setup to calculate the scores. The chart shows the original recording.';
+ $('runState').textContent=timer?'RUNNING':position===b?'END':position?'STOPPED':'READY';$('runState').className='state push '+(timer?'ok':'');
+ $('start').disabled=!connected||!scores()||!!timer||position===b||!!state.active||pending;
+ $('stop').disabled=!timer;$('reset').disabled=!timer&&!position&&!zoom;
+ $('focus').textContent=zoom?'Full shift':'Inspect incident';$('focus').disabled=!scores();
+}
+function pause(){clearInterval(timer);timer=null;draw()}
+function start(){
+ if(timer||$('start').disabled)return;
+ timer=setInterval(()=>{position++;if(position>=limits()[1])pause();else draw()},1000/Number($('speed').value));draw();
+}
+function render(){
+ const {done=[],active,version,summary={},log=[],error,files:available=[]}=state,n=done.length,blocked=!connected||pending||!!active;
+ $('network').textContent=connected?'PC connected':'PC offline';$('led').classList.toggle('ready',connected);
+ $('error').textContent=!connected?'Run AIRobot.cmd on this PC to reconnect.':error;
+ $('count').textContent=n+' / 5';$('go').disabled=blocked;$('go').textContent=active&&active!=='plan'?'Running: '+active:n===5?'Recalculate scores':error?'Retry setup':'Run setup';
+ $('plan').disabled=blocked;$('plan').textContent=active==='plan'?'Writing files...':'Generate local preview';
+ $('help').textContent=n===5?'Start plays the scored recording. Recalculating checks the same data without creating a second order.':!version?'Setup downloads .NET 10 from Microsoft (290 MiB) on Windows x64.':'Setup runs the remaining steps on this PC.';
+ $('details').textContent='Python '+(state.python||'--')+' / .NET '+(version||'not installed');
+ const key=JSON.stringify([n,active,error,available]);
+ if(key!==lastKey){
+  lastKey=key;
+  $('steps').innerHTML=steps.map(([id,title,desc],i)=>item(i,title,desc,active===id?'RUNNING':i<n?'DONE':i===n&&error?'FAILED':i===n?'NEXT':'WAIT',active===id?'warn':i<n?'ok':i===n&&error?'fail':'')).join('');
+  $('bar').innerHTML=steps.map(([id],i)=>`<i class="${active===id?'busy':i<n?'filled':''}"></i>`).join('');
+  for(const [target,items] of [['outputs',labels],['artifacts',files]]){
+   $(target).innerHTML=Object.entries(items).filter(([file])=>available.includes(file)).map(([file,title])=>`<a target="_blank" href="/${file}">${title}${target==='artifacts'?`<small>${file}</small>`:''}</a>`).join('');
+  }
+ }
+ $('signal').options[4].disabled=!summary.scores;
+ if(!summary.scores){zoom=false;if($('signal').selectedIndex===4)$('signal').selectedIndex=0}
+ const logs=$('logs');if(logs.textContent!==log.join('\n')){logs.textContent=log.join('\n');logs.scrollTop=logs.scrollHeight}
+ if(!connected||active)pause();else draw();
+}
+async function refresh(){
+ try{if(!trace.length)trace=await (await fetch('/trace')).json();state=await (await fetch('/status')).json();connected=true}catch{connected=false}render();
+}
+async function run(key){
+ if(pending||state.active)return;pause();pending=true;render();
+ try{const res=await fetch('/run/'+key,{method:'POST',headers:{'X-AIRobot':'local'}});if(!res.ok&&res.status!==409)throw Error(res.status);await refresh()}
+ catch{connected=false}finally{pending=false;render()}
+}
+$('local').onclick=()=>setMode(false);$('online').onclick=()=>setMode(true);
+$('start').onclick=start;$('stop').onclick=pause;
+$('reset').onclick=()=>{pause();zoom=false;position=0;draw()};
+$('speed').onchange=()=>{if(timer){pause();start()}};
+$('focus').onclick=()=>{pause();zoom=!zoom;position=138;$('signal').selectedIndex=4;draw()};
+$('go').onclick=()=>run(state.done.length===5?'replay':'all');$('plan').onclick=()=>run('plan');
+$('cursor').oninput=()=>{position=+$('cursor').value;pause()};$('signal').onchange=draw;
+$('chart').onclick=e=>{const [a,b]=limits();position=Math.max(a,Math.min(b,Math.round(a+(b-a)*(e.offsetX-48)/($('chart').clientWidth-74))));pause()};
+window.onresize=draw;refresh();setInterval(refresh,1500);
+</script></body></html>

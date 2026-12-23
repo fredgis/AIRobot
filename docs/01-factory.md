@@ -45,7 +45,7 @@ The .NET process only sees MQTT messages. Azure IoT Operations reads the program
 2. Configure the data source to publish **one complete dataset every second**, including unchanged values. A change-only stream cannot fill the window. Do not join unrelated tag updates by broker arrival time.
 3. Choose a stable site-qualified `robotId`. The gateway accepts 1 to 48 lowercase ASCII letters, digits and hyphens, starting with a letter or digit. Never reuse an ID for a different asset.
 4. Map the dataset to `airobot/v1/<robotId>/readings` at QoS 1. Give the connector publish access to that robot's input only. Keep output on the separate `windows` topic.
-5. Compare a captured payload against [opcua.json](../samples/opcua.json). The supported tag shape has numeric `Value`, UTC `SourceTimestamp` and optionally an integer `StatusCode` of zero. All four timestamps must land in the same UTC second. For another connector format, normalize upstream or add a tested adapter.
+5. Compare a captured payload against [opcua.json](../data/samples/opcua.json). The supported tag shape has numeric `Value`, UTC `SourceTimestamp` and optionally an integer `StatusCode` of zero. All four timestamps must land in the same UTC second. For another connector format, normalize upstream or add a tested adapter.
 
 The gateway derives the robot ID from the topic for OPC UA datasets. A normalized message instead carries its own ID, which must match the topic. A nonzero quality code, missing tag, mixed second or invalid number cannot silently turn into zero.
 

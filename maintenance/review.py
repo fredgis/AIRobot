@@ -150,7 +150,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("decision", type=Path)
     parser.add_argument("--events", type=Path, default=Path(".local/windows.jsonl"))
-    parser.add_argument("--assets", type=Path, default=Path("samples/assets.json"))
+    parser.add_argument("--assets", type=Path, default=Path("data/samples/assets.json"))
     parser.add_argument("--out", type=Path, default=Path(".local/reviews"))
     args = parser.parse_args()
     try:

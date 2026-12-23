@@ -50,9 +50,9 @@ def check_replay(folder):
     print(f"ONNX parity: {compare(ROOT / 'models', windows)} windows")
     (incident,) = [json.loads(line) for line in snapshots["incidents.jsonl"].splitlines()]
     validators["incident"].validate(incident)
-    decision = json.loads((ROOT / "samples/approve.json").read_bytes())
+    decision = json.loads((ROOT / "data/samples/approve.json").read_bytes())
     assert incident["incidentId"] == decision["incidentId"]
-    plan = prepare(windows, json.loads((ROOT / "samples/assets.json").read_bytes()), decision)
+    plan = prepare(windows, json.loads((ROOT / "data/samples/assets.json").read_bytes()), decision)
     assert plan["archive"]["body"]["windows"][-1]["eventId"] == incident["eventId"]
     assert record(folder / "reviews", plan) == "created"
     assert record(folder / "reviews", plan) == "unchanged"

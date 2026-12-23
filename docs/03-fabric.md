@@ -49,7 +49,16 @@ The path uses a Kafka-compatible endpoint directly. No separate Event Hubs names
 
 The gateway rejects malformed rows before publishing. The KQL projection is not a substitute for validating each four-value row. An audit writer must retrieve and validate the exact three windows again.
 
-To inspect the historical example after a separately authorized test ingestion, use [replay.kql](../fabric/eventhouse/replay.kql). The local equivalent is `.local/incidents.jsonl`.
+### Historical replay
+
+If you've loaded the recording into an isolated test database, compare this result with `.local/incidents.jsonl`:
+
+```kusto
+MaintenanceIncidents(datetime(2010-01-01), datetime(2010-01-02))
+| where robotId == 'drill-01'
+```
+
+To see the minutes leading up to the alert:
 
 ```kusto
 ScoredWindows(datetime(2010-01-01 02:11:00), datetime(2010-01-01 02:19:00))
