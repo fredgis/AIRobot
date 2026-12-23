@@ -1,0 +1,11 @@
+**
+!global.json
+!Directory.Build.props
+!models/
+!models/*.onnx
+!models/manifest.json
+!src/
+!src/AIRobot/
+!src/AIRobot/**
+**/obj/
+**/bin/

@@ -1,0 +1,6 @@
+{
+  "drillingTemperature": { "Value": 70, "SourceTimestamp": "2010-01-01T00:00:00.011Z" },
+  "drillBitFriction": { "Value": 0.5, "SourceTimestamp": "2010-01-01T00:00:00.020Z" },
+  "drillingSpeed": { "Value": 1500, "SourceTimestamp": "2010-01-01T00:00:00.012Z" },
+  "liquidCoolingTemperature": { "Value": 10, "SourceTimestamp": "2010-01-01T00:00:00.010Z" }
+}

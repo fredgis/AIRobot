@@ -1,0 +1,8 @@
+{
+  "version": "drilling-lstm-v1",
+  "threshold": 0.9,
+  "features": ["drillingTemperature", "drillBitFriction", "drillingSpeed", "liquidCoolingTemperature"],
+  "samples": 60,
+  "scalerSha256": "6e8cde7c470b8a977f1482ef8d9cab8559e465084bd83fb176266fe8d25d73b7",
+  "modelSha256": "2ff860f3e5a5e50aa0aa6111908162d8fc24e96c07e13e7ddf6050bb2b28441f"
+}

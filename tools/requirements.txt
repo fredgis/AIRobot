@@ -1,0 +1,4 @@
+jsonschema[format-nongpl]==4.26.0
+nbformat==5.10.4
+PyYAML==6.0.3
+ruff==0.16.0

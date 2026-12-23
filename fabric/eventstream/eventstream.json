@@ -1,0 +1,24 @@
+{
+  "compatibilityLevel": "1.1",
+  "sources": [{ "name": "PlantGateway", "type": "CustomEndpoint", "properties": {} }],
+  "streams": [{
+    "name": "AIRobotTelemetry-stream",
+    "type": "DefaultStream",
+    "properties": {},
+    "inputNodes": [{ "name": "PlantGateway" }]
+  }],
+  "operators": [],
+  "destinations": [{
+    "name": "ScoredMinutes",
+    "type": "Eventhouse",
+    "properties": {
+      "dataIngestionMode": "ProcessedIngestion",
+      "workspaceId": "${workspaceId}",
+      "itemId": "${kqlDatabaseId}",
+      "databaseName": "${kqlDatabaseName}",
+      "tableName": "RobotWindows",
+      "inputSerialization": { "type": "Json", "properties": { "encoding": "UTF8" } }
+    },
+    "inputNodes": [{ "name": "AIRobotTelemetry-stream" }]
+  }]
+}

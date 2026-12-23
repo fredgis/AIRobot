@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="src/AIRobot/AIRobot.csproj" />
+  <Project Path="tests/AIRobot.Tests/AIRobot.Tests.csproj" />
+</Solution>

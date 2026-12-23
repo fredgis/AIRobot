@@ -1,0 +1,48 @@
+name: Verify AIRobot
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  offline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      DOTNET_NOLOGO: '1'
+      DOTNET_CLI_TELEMETRY_OPTOUT: '1'
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: '10.0.x'
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Build and test the gateway and KQL
+        run: |
+          dotnet restore AIRobot.slnx --locked-mode
+          dotnet format AIRobot.slnx --verify-no-changes --no-restore
+          dotnet test AIRobot.slnx -c Release --no-restore
+      - name: Check the local replay, plans and model parity
+        run: |
+          python -m pip install -r tools/requirements.txt -r ml/inference.txt
+          ruff check maintenance ml tools tests
+          ruff format --check maintenance ml tools tests
+          python -m unittest discover -s tests
+          python -m tools.check
+      - name: Compile Bicep without signing in
+        run: |
+          az bicep build --file infra/azure/cloud.bicep --stdout > /dev/null
+          az bicep build --file infra/azure/forwarding.bicep --stdout > /dev/null
+      - name: Smoke-test an unpushed image without a broker
+        run: |
+          docker build -t airobot:ci .
+          docker run --rm --network none -v "$PWD/data:/app/data:ro" --tmpfs /app/.local:mode=1777 airobot:ci replay
