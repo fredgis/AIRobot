@@ -17,7 +17,7 @@ The gateway scores each minute at the factory, even when the internet connection
 
 [Overview](docs/images/overview.png) · [Editable draw.io file](docs/diagrams/AIRobot-2027.drawio) · [Architecture guide](docs/ARCHITECTURE.md)
 
-## Why the alert says 02:18 but the incident ID says 02:16
+## How the gateway and Fabric share the work
 
 Every second, `drill-01` reports speed, bit friction and two temperatures. The gateway scales those readings and asks an LSTM autoencoder to reconstruct the last complete minute. The score is the average absolute difference across all 240 values. A high score means the pattern looks unfamiliar. It doesn't identify the faulty part.
 
@@ -69,7 +69,48 @@ flowchart TB
 | `━━▶` Thick | A request or decision. Critical assets need both the plant and the manufacturer to approve. |
 | `┄┄▶` Dashed | The technician's diagnosis, used to evaluate the model. It never controls the drill. |
 
-The scores at 02:11 and 02:13 each fall back below `0.9` the following minute. At 02:16 the drill scores `0.953`, then `1.029` and `1.136`. The first minute gives the incident its name: `drill-01-201001010216`. We only have enough evidence when the last sample arrives at 02:18:59 UTC. The next 64 high minutes belong to that same incident. If Activator sees the result again, the flow uses the same ID to look up the case.
+## Inside drill-01: why the alert says 02:18 but the incident ID says 02:16
+
+At 02:11 UTC, the score crosses `0.9`. By 02:12 it's back below the threshold. The same thing happens at 02:13. If we'd called a technician on the first high score, we'd have sent two requests before the sustained drift even started.
+
+```text
+FACTORY
+  drill-01: speed, bit friction, drill and coolant temperatures
+      |  4 readings per second for 60 seconds
+      v
+  ONNX Runtime reconstructs the 240 standardized values
+      |  score = mean absolute reconstruction error
+      v
+  Gateway counts consecutive minutes at or above 0.9
+      |  SQLite keeps unsent windows during an outage
+      v
+  MQTT -> Azure IoT Operations -> Fabric Eventstream
+                                      |
+MICROSOFT FABRIC                      v
+  Eventhouse / KQL counts each minute once
+      |
+      +-- 02:11 and 02:13: isolated spikes, counter resets
+      |
+      +-- 02:16       02:17       02:18
+          0.953  ---> 1.029  ---> 1.136
+          onset                   third high minute
+                                      |
+                                      v
+  Activator -> Power Automate: one case for the 02:16 episode
+      |
+      +-- Refused  -> archive the decision, no work order
+      +-- Pending  -> keep the case open
+      +-- Approved -> archive evidence -> Field Service work order
+                                               |
+                                               v
+  Model evaluation <- OneLake <- Dataverse <- Technician's report
+```
+
+The first high minute in that run gives the incident its name: `drill-01-201001010216`. The third minute isn't complete until the last sample arrives at 02:18:59 UTC. The next 64 high minutes belong to the same incident. If Activator sees it again, the flow looks up the existing case by ID.
+
+**The score measures how far the readings stray from normal operation. It isn't the probability of a breakdown.** A score of `0.953` doesn't mean there's a 95.3% chance the drill will fail.
+
+For this critical drill, both the plant and the manufacturer must approve the job. The technician then records what they found, including false alarms. In the local replay, you can inspect the proposed requests in JSON files without sending a work order.
 
 ## Replay the shift
 
