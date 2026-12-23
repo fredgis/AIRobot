@@ -153,7 +153,7 @@ def execute(step):
             sys.executable,
             "-m",
             "maintenance.review",
-            "samples/approve.json",
+            "data/samples/approve.json",
             "--events",
             str(HOME / "windows.jsonl"),
             "--out",

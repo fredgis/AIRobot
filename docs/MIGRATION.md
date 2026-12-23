@@ -18,7 +18,7 @@ Use the [current installation guide](INSTALLATION.md) rather than the old comman
 | Private consortium and smart contract | [Authenticated business approvals and immutable storage](04-maintenance.md) | A shared operator can collect decisions and preserve evidence. Organizations requiring independent consensus must retain a separate trust mechanism. |
 | Power Apps and a proposed ERP handoff | Field Service mobile, Dataverse and a site-specific inventory integration | Keep scheduling, job status and technician findings with the work order. |
 | Training notebook tied to the previous cloud workspace | [Portable candidate training](05-model-delivery.md) and an opt-in Fabric notebook | Compare implementations locally and review the model, scaler and threshold together. |
-| Prebuilt Linux executables and a Docker image that downloaded archives | [Multi-stage Dockerfile](../Dockerfile), locked dependencies and a read-only verification workflow | Build the executable from the reviewed source. The repository no longer distributes old runtime binaries. |
+| Prebuilt Linux executables and a Docker image that downloaded archives | [Multi-stage Dockerfile](../infra/edge/Dockerfile), locked dependencies and a read-only verification workflow | Build the executable from the reviewed source. The repository no longer distributes old runtime binaries. |
 | VM simulation templates and embedded test PKI | [Bicep and gateway templates](../infra) with externally supplied identity and trust | Reuse an approved site network and Arc cluster instead of inferring topology or shipping certificates. |
 
 ## Compare results responsibly

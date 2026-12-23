@@ -44,5 +44,5 @@ jobs:
           az bicep build --file infra/azure/forwarding.bicep --stdout > /dev/null
       - name: Smoke-test an unpushed image without a broker
         run: |
-          docker build -t airobot:ci .
+          docker build -f infra/edge/Dockerfile -t airobot:ci .
           docker run --rm --network none -v "$PWD/data:/app/data:ro" --tmpfs /app/.local:mode=1777 airobot:ci replay

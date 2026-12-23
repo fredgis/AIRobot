@@ -8,10 +8,10 @@ The numbers below match the [drawing](ARCHITECTURE.md). Look for `drill-01` in t
 
 | Module | Question | Artifact to inspect |
 | --- | --- | --- |
-| [01. Factory](01-factory.md) | Which four signals did the controller send? | [Recording](../data/drilling.csv) and [OPC UA example](../samples/opcua.json) |
+| [01. Factory](01-factory.md) | Which four signals did the controller send? | [Recording](../data/drilling.csv) and [OPC UA example](../data/samples/opcua.json) |
 | [02. Edge inference](02-edge.md) | Did the gateway have enough samples to score a minute? | [Window store](../src/AIRobot/Edge/WindowStore.cs) and [model manifest](../models/manifest.json) |
 | [03. Microsoft Fabric](03-fabric.md) | Which deviations lasted long enough to warrant a review? | [Eventstream](../fabric/eventstream/eventstream.json) and [KQL](../fabric/eventhouse/schema.kql) |
-| [04. Maintenance](04-maintenance.md) | Who approved the request, and how do we avoid dispatching twice? | [Approval processor](../maintenance/review.py) and [sample votes](../samples/approve.json) |
+| [04. Maintenance](04-maintenance.md) | Who approved the request, and how do we avoid dispatching twice? | [Approval processor](../maintenance/review.py) and [sample votes](../data/samples/approve.json) |
 | [05. Model delivery](05-model-delivery.md) | Did the technician confirm a fault? Would a new model have helped? | [Review and training notebook](../fabric/notebooks/ReviewAndTrain.ipynb) and [candidate trainer](../ml/train.py) |
 
 ## Prepare for a site review
@@ -19,6 +19,8 @@ The numbers below match the [drawing](ARCHITECTURE.md). Look for `drill-01` in t
 | Task | Guide |
 | --- | --- |
 | Decide where each responsibility belongs | [Architecture, trust and replay guarantees](ARCHITECTURE.md) |
+| Inspect the cockpit before connecting a site | [Local and Online modes](INSTALLATION.md#local-console) |
+| Report a reproducible problem | [GitHub issues](https://github.com/fredgis/AIRobot/issues/new) |
 | Compare the current design with the 2020 project | [Migration notes](MIGRATION.md) |
 | Check identities, certificates and data access | [Security](SECURITY.md) |
 | Review the cloud prerequisites and the order of operations | [Installation: site prerequisites](INSTALLATION.md#site-prerequisites) |

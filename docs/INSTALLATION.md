@@ -12,6 +12,8 @@ In **Local**, select **Run setup**. On Windows x64 the console downloads and ver
 
 **Online** previews the proposed site. **Generate local preview** runs the plan renderer with the example settings and writes five files under `.local/console/plan`. It never signs in, checks a tenant or deploys resources. **To build** marks missing integrations. The remote controls are disabled.
 
+![Online preview with the available configuration files and disabled remote commands](images/cockpit/online.png)
+
 Console files stay in `.local/console`, separate from the command-line example. The launcher reopens a running console. Press Ctrl+C in the terminal that started it to stop the server.
 
 ## Prerequisites
@@ -33,7 +35,7 @@ git clone https://github.com/fredgis/AIRobot.git
 cd AIRobot
 dotnet restore AIRobot.slnx --locked-mode
 dotnet run -c Release --project src/AIRobot --no-restore -- replay
-python -m maintenance.review samples/approve.json
+python -m maintenance.review data/samples/approve.json
 ```
 
 On an empty demo directory, the last two commands end with:
@@ -54,14 +56,14 @@ Run the same two commands again. You should see `0 new` and `unchanged`. Inspect
 
 ```console
 python -c "from pathlib import Path; print(Path('.local/incidents.jsonl').read_text())"
-python -m maintenance.review samples/reject.json --out .local/rejected
+python -m maintenance.review data/samples/reject.json --out .local/rejected
 python tools/plan.py
 ```
 
 Compare the files in `.local/reviews` and `.local/rejected`. The refusal has the same sensor evidence, but `workOrder` is `null`. We use separate directories here because the review tool won't replace an approval with a refusal. The last command writes five files to `.local/plan`. Run it again to see `0 changed`.
 
 > [!IMPORTANT]
-> The sample uses 2010 timestamps from a simulator. The live KQL rule intentionally ignores this recording. Do not change the timestamps to make it trigger dispatch. Use the [historical query](../fabric/eventhouse/replay.kql) in an isolated test database later.
+> The sample uses 2010 timestamps from a simulator. The live KQL rule intentionally ignores this recording. Do not change the timestamps to make it trigger dispatch. Use the [historical query](03-fabric.md#historical-replay) in an isolated test database later.
 
 ## Isolate another experiment
 

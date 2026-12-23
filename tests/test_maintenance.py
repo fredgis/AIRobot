@@ -9,7 +9,7 @@ from maintenance.review import prepare, record
 
 
 def sample(name):
-    return json.loads((Path(__file__).parents[1] / "samples" / name).read_text(encoding="utf-8"))
+    return json.loads((Path(__file__).parents[1] / "data/samples" / name).read_text(encoding="utf-8"))
 
 
 class ReviewTest(unittest.TestCase):

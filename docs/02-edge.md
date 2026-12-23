@@ -77,10 +77,10 @@ The live database prunes acknowledged windows older than seven days relative to 
 
 ## Package without connecting
 
-The [Dockerfile](../Dockerfile) restores locked dependencies and builds from source. It copies the versioned model pair into the runtime image. To test the container locally with Docker on a Linux host, override its default `edge` command:
+The [Dockerfile](../infra/edge/Dockerfile) restores locked dependencies and builds from source. It copies the versioned model pair into the runtime image. To test the container locally with Docker on a Linux host, override its default `edge` command:
 
 ```bash
-docker build -t airobot:local .
+docker build -f infra/edge/Dockerfile -t airobot:local .
 docker run --rm --network none -v "$PWD/data:/app/data:ro" --tmpfs /app/.local:mode=1777 airobot:local replay
 ```
 
