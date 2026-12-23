@@ -2,7 +2,7 @@
 
 [All guides](README.md) · [Install locally](INSTALLATION.md) · [Next: gateway](02-edge.md)
 
-If the drill gets hotter just as the operator increases the speed, would you change the bit? You'd probably check the friction and coolant temperature first. Those are the four readings we kept from the drilling experiment.
+A drill can heat up simply because it's running faster. To put the temperature reading in context, the simulator also records speed, bit friction and coolant temperature once a second.
 
 ## Examine the recording
 
@@ -16,7 +16,7 @@ If the drill gets hotter just as the operator increases the speed, would you cha
 | `drillingSpeed` | 1500 | 2, drilling speed |
 | `liquidCoolingTemperature` | 10 | 3, coolant temperature |
 
-There's a catch if you bring your own data: the recording doesn't document every unit. A speed of `1500` in one controller might read `25` in another if one counts revolutions per minute and the other counts them per second. Check units, scale and operating conditions before interpreting a high score.
+Check the units before using plant data. A controller reporting revolutions per second would send `25` for a drill running at `1500` rpm. The model would see a large change even though the drill hadn't slowed down. The recording doesn't document every unit, so verify the scale and operating conditions for each signal.
 
 After the [first replay](INSTALLATION.md#run-the-reference-case), export the simulated input:
 

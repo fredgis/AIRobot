@@ -2,24 +2,26 @@
 
 # AIRobot 2027
 
-Back in 2020 we built a demo around a simple question: could a drilling robot ask for maintenance before it broke down? We kept the [original recording and trained models](docs/MIGRATION.md) so you can see what the drill was doing when it raised the alarm.
+AIRobot detects unusual changes in the way an industrial drill runs. It compares the drill's speed and bit friction with the temperatures of the bit and the coolant. If the readings look abnormal for three minutes in a row, AIRobot flags the drill for inspection.
 
-The tricky part is deciding when to call someone. In just under ten hours of simulated drilling, the model flagged 69 minutes. Two were isolated spikes. The other 67 were consecutive. We'd want a technician to investigate that stretch once.
+You can [run the example locally](#replay-the-shift) with the [recording and ONNX models from the 2020 project](docs/MIGRATION.md). The recording covers 9 hours and 36 minutes of simulated drilling.
 
 > [!NOTE]
-> You can replay the whole shift on a laptop. The gateway runs the real ONNX models. The approval example writes files locally, so you won't need a cloud account or send anyone a work order.
+> The local example writes the proposed work order to a JSON file. It doesn't connect to a machine or require a cloud account.
 
 ## Architecture
 
-The gateway scores each minute at the factory, even when the internet connection drops. In the proposed deployment, Microsoft Fabric monitors the fleet and Dynamics 365 Field Service handles approved jobs. The plant controller stays in charge of the machine.
+The gateway runs the model on site. If the factory loses its internet connection, scoring continues and the queued results go to Microsoft Fabric when the link returns. The diagram shows the proposed setup for a fleet of robots. Dynamics 365 Field Service handles maintenance jobs. Only the plant controller operates the drill.
 
 [![AIRobot target architecture: the drilling robot feeds a local ONNX gateway, Microsoft Fabric detects persistent drift, and maintenance reports feed the next model.](docs/images/architecture.png)](docs/images/architecture.png)
 
 [Overview](docs/images/overview.png) · [Editable draw.io file](docs/diagrams/AIRobot-2027.drawio) · [Architecture guide](docs/ARCHITECTURE.md)
 
-## How the gateway and Fabric share the work
+## How AIRobot detects an anomaly
 
-Every second, `drill-01` reports speed, bit friction and two temperatures. The gateway scales those readings and asks an LSTM autoencoder to reconstruct the last complete minute. The score is the average absolute difference across all 240 values. A high score means the pattern looks unfamiliar. It doesn't identify the faulty part.
+The gateway collects four readings per second. At the end of each minute it puts all 240 values on a common scale. An LSTM autoencoder trained on normal drilling cycles then tries to reproduce that minute of data.
+
+The score is the average size of the errors between the scaled readings and the model's estimates. It measures how far the drill's behavior differs from what the model learned. **A score of `0.953` does not mean a 95.3% chance of failure.** The score alone can't tell you which part to replace.
 
 ```mermaid
 flowchart TB
@@ -69,9 +71,11 @@ flowchart TB
 | `━━▶` Thick | A request or decision. Critical assets need both the plant and the manufacturer to approve. |
 | `┄┄▶` Dashed | The technician's diagnosis, used to evaluate the model. It never controls the drill. |
 
-## Inside drill-01: why the alert says 02:18 but the incident ID says 02:16
+## The 02:16 incident on `drill-01`
 
-At 02:11 UTC, the score crosses `0.9`. By 02:12 it's back below the threshold. The same thing happens at 02:13. If we'd called a technician on the first high score, we'd have sent two requests before the sustained drift even started.
+The first two spikes lasted a minute each. At 02:11 UTC the score went above `0.9` and at 02:12 it dropped back below. The same thing happened at 02:13 and 02:14. Each time, the gateway reset its count.
+
+At 02:16 the score rose to `0.953` and kept climbing. It reached `1.029` the next minute and `1.136` the minute after that. The gateway had its third complete minute of evidence at 02:18:59.
 
 ```text
 FACTORY
@@ -106,11 +110,11 @@ MICROSOFT FABRIC                      v
   Model evaluation <- OneLake <- Dataverse <- Technician's report
 ```
 
-The first high minute in that run gives the incident its name: `drill-01-201001010216`. The third minute isn't complete until the last sample arrives at 02:18:59 UTC. The next 64 high minutes belong to the same incident. If Activator sees it again, the flow looks up the existing case by ID.
+The score stayed high for another 64 minutes. That accounts for all 69 minutes above the threshold: two isolated spikes and a single 67-minute run. Only that run qualified for review.
 
-**The score measures how far the readings stray from normal operation. It isn't the probability of a breakdown.** A score of `0.953` doesn't mean there's a 95.3% chance the drill will fail.
+The incident ID, `drill-01-201001010216`, records when the run began. The alert refers to 02:18, the minute that confirmed it. If Activator sends the alert twice, Power Automate uses the ID to find the existing case.
 
-For this critical drill, both the plant and the manufacturer must approve the job. The technician then records what they found, including false alarms. In the local replay, you can inspect the proposed requests in JSON files without sending a work order.
+The [sample asset register](samples/assets.json) lists `drill-01` as critical, so the plant supervisor and the manufacturer both have to approve the work. After the inspection, the technician records the fault or marks the alert as a false alarm.
 
 ## Replay the shift
 
@@ -122,12 +126,12 @@ dotnet run -c Release --project src/AIRobot --no-restore -- replay
 python -m maintenance.review samples/approve.json
 ```
 
-Look in `.local/windows.jsonl` for the 576 scored minutes, then open `.local/incidents.jsonl`. It has just one line. The file in `.local/reviews/` contains the three minutes that triggered the review, both sample votes and the request that would go to Field Service.
+Open `.local/incidents.jsonl` first. Its single entry points to the 02:18 window in `.local/windows.jsonl`, which holds all 576 scores. The file under `.local/reviews/` includes the readings for 02:16 through 02:18, both approvals and the proposed Field Service request.
 
 > [!TIP]
 > Run the last two commands again. `0 new` means the gateway recognized the recording. `unchanged` means the same decision was already on file.
 
-## Where to look in the code
+## Module guides
 
 | Module | What to look for |
 | --- | --- |
