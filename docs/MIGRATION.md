@@ -2,7 +2,9 @@
 
 [All guides](README.md) · [Architecture](ARCHITECTURE.md) · [Installation](INSTALLATION.md)
 
-The [original article](https://github.com/fredgis/AIRobot/blob/c92be5fa95cdaac61da31e138f5197b4f48ed03f/README.md) described a robot requesting its own maintenance. AIRobot 2027 keeps the drilling data and the two trained ONNX files so you can compare behavior. Use the historical article for context only. Its commands, sample credentials and binaries are not installation instructions for this version.
+If you remember the [2020 write-up](https://github.com/fredgis/AIRobot/blob/c92be5fa95cdaac61da31e138f5197b4f48ed03f/README.md), you may remember `PREDICT` in the drawing. The code took a different route. The LSTM needed a sequence of measurements, so we ended up running ONNX in a custom .NET module. AIRobot 2027 still runs those same two model files on the original recording.
+
+Use the [current installation guide](INSTALLATION.md) rather than the old commands, binaries or test credentials.
 
 ## What moved
 

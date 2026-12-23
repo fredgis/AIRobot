@@ -2,7 +2,7 @@
 
 [All guides](README.md) · [Install locally](INSTALLATION.md) · [Next: gateway](02-edge.md)
 
-The original experiment used a drilling robot. A hot drill on its own tells you little about wear. AIRobot compares the drill temperature with friction, speed and coolant temperature over the same minute.
+If the drill gets hotter just as the operator increases the speed, would you change the bit? You'd probably check the friction and coolant temperature first. Those are the four readings we kept from the drilling experiment.
 
 ## Examine the recording
 
@@ -16,7 +16,7 @@ The original experiment used a drilling robot. A hot drill on its own tells you 
 | `drillingSpeed` | 1500 | 2, drilling speed |
 | `liquidCoolingTemperature` | 10 | 3, coolant temperature |
 
-The recording does not specify a calibrated unit for every signal. Before using another source, verify its engineering units, scale and operating regime against the model. A change in units can look exactly like a fault.
+There's a catch if you bring your own data: the recording doesn't document every unit. A speed of `1500` in one controller might read `25` in another if one counts revolutions per minute and the other counts them per second. Check units, scale and operating conditions before interpreting a high score.
 
 After the [first replay](INSTALLATION.md#run-the-reference-case), export the simulated input:
 
@@ -39,7 +39,7 @@ The [simulator](../src/AIRobot/Simulator.cs) writes one [normalized reading](../
 
 ## Replace the simulator with an OPC UA asset
 
-This section describes the input contract for a future site. The .NET container reads MQTT; it does not open a socket to a programmable logic controller (PLC). The OPC UA connector belongs to Azure IoT Operations.
+The .NET process only sees MQTT messages. Azure IoT Operations reads the programmable logic controller (PLC) through its OPC UA connector. To replace the CSV, match what arrives at the broker:
 
 1. Ask the controls engineer to identify the read-only nodes and their source clock. Select the four field names above as dataset aliases. Preserve the exact capitalization.
 2. Configure the data source to publish **one complete dataset every second**, including unchanged values. A change-only stream cannot fill the window. Do not join unrelated tag updates by broker arrival time.

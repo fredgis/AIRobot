@@ -1,10 +1,10 @@
 # AIRobot 2027 documentation
 
-Start with [Installation and local replay](INSTALLATION.md). You can follow the drilling robot through a full shift, inspect a maintenance decision and replay the same recording without an Azure account.
+If you've just cloned the repo, [run the recording](INSTALLATION.md) first. You'll get a file for every decision and a line for every minute of drilling. You can inspect both without an Azure account.
 
 ## Follow one incident
 
-The numbers match the [architecture drawing](ARCHITECTURE.md). Use the same robot, `drill-01`, in each lab.
+The numbers below match the [drawing](ARCHITECTURE.md). Look for `drill-01` in the sensor data and `drill-01-201001010216` in the service records.
 
 | Module | Question | Artifact to inspect |
 | --- | --- | --- |

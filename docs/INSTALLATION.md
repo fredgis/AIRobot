@@ -1,6 +1,6 @@
 # Installation and local replay
 
-You can run the recording, inspect the evidence and evaluate a sample approval on one computer. Use a fresh clone and run the commands from its root. The first package restore needs network access. The replay itself does not.
+You'll need a network connection to clone the repo and download the packages. Once they're on disk, you can disconnect and run the entire example. Run the commands below from the repository root.
 
 ## Prerequisites
 
@@ -46,7 +46,7 @@ python -m maintenance.review samples/reject.json --out .local/rejected
 python tools/plan.py
 ```
 
-The rejection uses another output directory because an existing decision is final. Its `workOrder` is `null`. The plan command writes five files to `.local/plan`. Run it a second time to see `0 changed`.
+Compare the files in `.local/reviews` and `.local/rejected`. The refusal has the same sensor evidence, but `workOrder` is `null`. We use separate directories here because the review tool won't replace an approval with a refusal. The last command writes five files to `.local/plan`. Run it again to see `0 changed`.
 
 > [!IMPORTANT]
 > The sample uses 2010 timestamps from a simulator. The live KQL rule intentionally ignores this recording. Do not change the timestamps to make it trigger dispatch. Use the [historical query](../fabric/eventhouse/replay.kql) in an isolated test database later.
@@ -106,7 +106,7 @@ The renderer accepts only its six documented fields. Changing `clientId` updates
 
 ## Site prerequisites
 
-These are decisions for a later deployment, not steps required to run the demo. Neither a Git push nor the verification workflow provisions any of them.
+You can stop here if you're running the demo. Before connecting a plant, agree on the following with the people who operate it. Pushing to GitHub won't provision any of these resources.
 
 1. **Plant:** confirm the four tag names, units, UTC source clock, 1 Hz cadence and read-only access. Identify the owner of the safety system. Reserve a unique robot ID and one gateway client ID per site.
 2. **Gateway:** provide an Arc-enabled Kubernetes cluster with Azure IoT Operations, an OPC UA asset, a persistent MQTT broker and an X.509 listener. Prepare a persistent block volume and a namespace with image pull access. See [Module 2](02-edge.md).

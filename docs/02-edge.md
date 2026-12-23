@@ -2,9 +2,11 @@
 
 [Factory](01-factory.md) · [All guides](README.md) · [Next: Fabric](03-fabric.md)
 
-`replay` and `edge` share the [window store](../src/AIRobot/Edge/WindowStore.cs) and the [ONNX inference code](../src/AIRobot/Edge/OnnxModel.cs). Only `edge` connects to a broker. There is no SQL Server, timer job or Blob Storage dependency on the gateway.
+Suppose the gateway restarts at 02:18:37. The first 37 readings are already in SQLite. When the broker delivers the rest, the gateway can finish that minute without asking the drill to repeat anything.
 
-## A minute is the unit of work
+You can follow both `replay` and `edge` through the same [window store](../src/AIRobot/Edge/WindowStore.cs) and [ONNX code](../src/AIRobot/Edge/OnnxModel.cs). Only `edge` connects to MQTT. Neither needs SQL Server, a timer job or Blob Storage.
+
+## What happens to a reading
 
 1. Use the UTC minute and robot ID as the lookup key. Place each observation in the slot matching its second. Identical retransmissions occupy the same slot.
 2. Persist partial windows in SQLite. If a reading disagrees with an existing slot, reject it. Never overwrite the observation used for a past decision.
@@ -31,6 +33,8 @@ flowchart LR
     class conflict reject
 ```
 
+Blue boxes show processing, green boxes show what the gateway keeps, and orange marks a conflict. Solid arrows follow a reading through delivery. The dashed arrow shows what the gateway retries after a restart.
+
 ## Reproduce a score
 
 The [manifest](../models/manifest.json) defines the feature order, window size, version, threshold and SHA-256 digest of each ONNX file. The process checks the manifest before opening either model and reuses both inference sessions.
@@ -43,7 +47,7 @@ The [manifest](../models/manifest.json) defines the feature order, window size, 
 
 For the first simulated minute, the score is approximately `0.48219`. The first two isolated high scores never qualify. The 02:16, 02:17 and 02:18 windows score approximately `0.95335`, `1.02910` and `1.13590`. Floating point output can vary by runtime. [Module 5](05-model-delivery.md) checks that these differences do not change the threshold decisions.
 
-The threshold is part of the model version. Do not use the sample's `0.9` as a plant-wide alarm setting. If the model or threshold changes, the next high score begins a new streak. To rescore old minutes, choose a different demo directory.
+The `0.9` threshold belongs to this model and this recording. Changing it halfway through a run starts a new count, just as changing the model would. To compare two thresholds on the same shift, give each replay its own directory.
 
 ## MQTT settings for a future site
 

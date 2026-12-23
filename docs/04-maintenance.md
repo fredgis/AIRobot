@@ -2,7 +2,7 @@
 
 [Fabric](03-fabric.md) · [All guides](README.md) · [Next: model delivery](05-model-delivery.md)
 
-One incident can arrive several times. It should cause at most one request for approval and one approved work order. AIRobot uses the onset minute, not the arrival timestamp or an execution ID, to identify it.
+If a dispatcher has already assigned a technician, a second copy of the alert shouldn't put another job on the schedule. Both copies carry the time the drill first went above threshold. That timestamp and the robot ID identify the case, however many times the flow runs.
 
 ## Compare two decisions offline
 
@@ -47,11 +47,13 @@ flowchart TD
     class rejected stop
 ```
 
-The asset policy determines criticality, not a user-supplied alert. Two distinct approvers must sign a critical request. Unknown approvers, repeated votes, decisions before the evidence exists and partial positive approvals cannot create an order. A timeout remains pending and requires escalation. Never convert a timeout to consent.
+Blue boxes show the case and its evidence. Purple diamonds mark decisions. Green follows an approved job, while orange ends the review without an order. Arrow labels show which answer takes each branch.
+
+Look up criticality in the plant's asset register. For a critical drill, the plant supervisor and the manufacturer must be different people. If the manufacturer says no, archive the refusal. If they haven't replied, keep the case open and escalate it on timeout. Reject unknown or repeated voters and any decision dated before the evidence was complete.
 
 ## Map this to Power Automate
 
-The repository provides the [input schema](../contracts/incident.schema.json) and an executable reference for evidence checks and outgoing requests. A Power Automate connection, owner, approval group and Dataverse solution are tenant-specific. No exported flow with somebody else's connection references is included.
+Use the [incident schema](../contracts/incident.schema.json) for the trigger and compare your flow's output with the local JSON files. You'll need to create the flow in your own tenant, where you can choose its owner, connections, approval group and Dataverse solution.
 
 1. Create an `air_maintenancecase` table for claims with a text `air_incidentid` alternate key, status, trigger event ID, approval reference, evidence URI and work order reference. Use a separate `air_incidentid` alternate key on `msdyn_workorder`. Allow at least 61 characters. Wait for both indexes to become active before testing concurrent triggers.
 2. Configure an Activator custom action using the seven fields in the incident schema. Validate the robot ID and time before composing any OData URL. Map the robot to an approved asset, its named approvers, service account, price list and work order type. Do not accept these lookups from the event.

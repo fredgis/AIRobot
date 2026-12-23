@@ -2,7 +2,7 @@
 
 [All guides](README.md) · [Architecture](ARCHITECTURE.md) · [Security](SECURITY.md)
 
-Use the first section for the local demonstration. The site runbook describes checks for a future installation. It does not assume that any tenant resources exist.
+If you have an incident ID, start with the recording below. If a site has just come back online, go straight to [reconciling late data](#reconcile-late-data) before you restart dispatch.
 
 ## Trace the sample incident
 
@@ -45,7 +45,7 @@ To repeat from a fresh start, use `AIROBOT_DEMO_DIR` and a different review `--o
 
 ## Reconcile late data
 
-Activator's ten-minute lookback protects against brief delays. It does not guarantee delivery after a long outage. Preserve a reconciliation watermark for the last fully checked UTC interval and record each successful run. In the test environment, compare the bounded query below against claims in Dataverse:
+If the site reconnects at 03:00, the live query only looks back to 02:50. It won't find an incident that qualified at 02:18, even if the broker just delivered the readings. Save the end of the last UTC interval you checked successfully. Start there and compare the results with the cases in Dataverse. For the sample shift, the query looks like this:
 
 ```kusto
 MaintenanceIncidents(datetime(2010-01-01 02:00:00), datetime(2010-01-01 03:00:00))

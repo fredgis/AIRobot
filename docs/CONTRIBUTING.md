@@ -1,6 +1,6 @@
 # Contributing to AIRobot
 
-Use a branch and a pull request. Keep each change tied to a behavior you can demonstrate with simulated readings. A contributor does not need access to a Microsoft tenant.
+You don't need a Microsoft tenant to contribute. Start a branch and include a small example in your pull request. For a scoring change, tell us which minute of the recording to look at and what you expected the drill to do.
 
 ## Set up a working copy
 
@@ -41,6 +41,6 @@ The [banner source](images/banner.svg) uses the dark teal background and left-al
 
 ## Submit a change
 
-Describe the problem, the observable result before and after the change and what happens on a second run. For an intended contract change, document how old events and models are handled. Strip notebook outputs. Do not commit build products, approval exports, service endpoints or secrets. The [verification workflow](../.github/workflows/verify.yml) builds and tests only. Deployment requires a separate decision.
+Show the result before your change, after it and on a second run. If the wire format changes, explain what happens when a gateway sends an older event or loads an older model. Clear notebook outputs and leave local builds, approval exports, private endpoints and secrets out of Git. The [verification workflow](../.github/workflows/verify.yml) won't deploy your branch.
 
 Use [issues](https://github.com/fredgis/AIRobot/issues/new) for reproducible bugs or proposals. Follow [Security](SECURITY.md) for sensitive reports. Contributions use the repository's [MIT license](../LICENSE).

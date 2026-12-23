@@ -1,12 +1,12 @@
 # Architecture
 
-A drill can run hotter because it is cutting faster, because coolant is warmer or because something is wrong. AIRobot learns how four signals normally vary together. The gateway reports how far a minute of readings departs from that pattern. A maintenance planner decides whether to send someone.
+The factory needs to know when a drill starts behaving differently, even if the network is down. The maintenance team needs the readings that led to the alert, sometimes hours later. We put inference on the gateway and send the readings along with the score so both teams can inspect the same minute.
 
 ![Overview: a drilling robot and an offline-capable gateway feed Fabric and Field Service. The technician's report returns to OneLake for model evaluation.](images/overview.png)
 
 [Detailed drawing](images/architecture.png) · [Two editable draw.io pages](diagrams/AIRobot-2027.drawio) · [Installation](INSTALLATION.md)
 
-## Read the detailed drawing
+## Where the work happens
 
 Start at **01 Factory**, in the lower left. Follow the blue arrows through the gateway to Microsoft Fabric, then to Maintenance. Follow the green arrows back from the technician to OneLake. The dashed purple arrows show how the site receives an approved model. They describe software distribution, not a command channel to the robot.
 
@@ -18,13 +18,13 @@ Start at **01 Factory**, in the lower left. Follow the blue arrows through the g
 | 04 Maintenance | Power Automate collects approvals. Dataverse enforces a unique work order key. Azure Blob Storage preserves the evidence. | Evaluate sample votes and build create-only Blob and Field Service requests. The local tool never sends them. |
 | 05 Model delivery | Data Science evaluates the feedback. An approved model and scaler travel in a versioned gateway image. | Run the notebook with sample feedback, train a candidate, compare ONNX scores and inspect the GitOps manifest. |
 
-The diagram is a **target architecture**. The repository does not include tenant connections, a preconfigured Dynamics environment, a live Activator rule or a running deployment. The [site checklist](INSTALLATION.md#site-prerequisites) identifies what an operator must supply. No Fabric or Azure subscription is needed for the local path.
+The right column is what you can run today without a subscription. The drawing shows where each piece would run at a plant. The [site checklist](INSTALLATION.md#site-prerequisites) covers the connections, Dynamics environment and Activator rule you'll need to set up there.
 
 ## Why score at the factory?
 
 The controller and its safety functions remain independent of the analytics system. Each new UTC minute gives the model 60 ordered observations of temperature, friction, speed and coolant temperature. The gateway computes the mean absolute reconstruction error. A high error means the model struggled to reconstruct the observations. It cannot tell you when the drill will fail or which part to replace.
 
-The gateway commits the score, the observations and the delivery state together. The MQTT broker can keep accepting messages when its link to Fabric goes down. These are separate failure cases: the local journal protects messages not yet acknowledged by the broker, while the broker's own persistent subscriber queue protects the route to Fabric. Both require storage and a tested outage budget.
+There are two places a minute can get stuck. Before the MQTT broker acknowledges it, SQLite holds the score and observations on the gateway. After that acknowledgment, the broker's persistent subscriber queue has to hold the message if Fabric is unreachable. Size both stores for the longest outage you expect and test that assumption.
 
 The gateway sends a single [window envelope](../contracts/window.schema.json) instead of a flag file pointing at another upload. The score and its evidence therefore travel together. This costs more bandwidth than sending only anomalies, but a reviewer can inspect nominal minutes, missed faults and threshold changes as well. On a constrained site, measure the actual message rate before committing to that policy.
 
