@@ -2,7 +2,7 @@
 
 [Gateway](02-edge.md) · [All guides](README.md) · [Next: maintenance](04-maintenance.md)
 
-The factory gateway publishes one scored minute per robot. Fabric can retain the original measurements, compare robots and identify persistent deviations. Eventstream carries the messages. Eventhouse stores and queries them. Activator asks the maintenance flow to review a particular episode.
+Imagine receiving the 02:17 message twice after a network outage. The broker has delivered three messages since 02:16, but the drill has only produced two minutes of evidence. That's why the Eventhouse query groups messages by `eventId` before it counts minutes. Activator gets a result only when the third distinct minute qualifies.
 
 ## Inspect the routing graph locally
 
@@ -26,7 +26,7 @@ The definition file contains the same two JSON files encoded as `InlineBase64` p
 
 ## Connect the modules in a future test environment
 
-The following sequence is a configuration guide. It is not part of the local replay or CI. Creating an Eventstream definition can start ingestion, so leave the IoT Operations route disabled until the destination is ready.
+Creating an Eventstream can start ingestion immediately. Leave the IoT Operations route disabled until you've checked the destination. Neither the local replay nor CI performs these steps.
 
 1. Use a dedicated workspace on Fabric capacity. Assign a named owner for the data, rules and Power Automate connections. Identify the KQL database by its ID. Stop on ambiguous names.
 2. Inspect the database schema for a conflicting `RobotWindows` table. The [schema script](../fabric/eventhouse/schema.kql) uses `.create-merge` for columns and `.create-or-alter` for the mapping and functions. Review `.local/plan/schema.kql` as one database script. Do not split multiline functions at newlines. An existing incompatible column type requires a separate migration.
@@ -64,7 +64,7 @@ The two isolated crossings reset. The third high minute in the sustained run has
 
 Use [activator.kql](../fabric/eventhouse/activator.kql) in a KQL queryset. For a lab, schedule a one-minute evaluation over its ten-minute lookback. Configure **Set alert** on each result. In Activator, add a custom Power Automate action and map all seven [incident fields](../contracts/incident.schema.json) by name. Keep the flow pointed at a test environment until the receiving side enforces uniqueness.
 
-Overlapping query intervals are deliberate. A result may appear in several evaluations. The flow must atomically claim `incidentId` before requesting approvals. A time-based cooldown alone cannot enforce this. A window arriving more than ten minutes late can miss the live query. Use [reconciliation](OPERATIONS.md#reconcile-late-data) instead of silently discarding history or dispatching stale incidents.
+With a ten-minute lookback, a query at 02:20 can return the same incident as the query at 02:19. Let both runs try to create the same case. Only the one that succeeds should ask for approval. A cooldown won't protect you from a retry after it expires. If a window arrives more than ten minutes late, [reconcile the missed interval](OPERATIONS.md#reconcile-late-data) before dispatching anyone.
 
 ## Build a dashboard and a feedback loop
 

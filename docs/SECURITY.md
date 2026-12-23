@@ -1,6 +1,6 @@
 # Security and responsible use
 
-AIRobot is a maintenance reference project. The robot controller retains responsibility for interlocks, safe stops and operating limits. Do not connect model output, an alert or an AI recommendation to an actuator.
+An AIRobot alert asks someone to inspect a drill. Only the robot controller handles interlocks, safe stops and operating limits. Keep model output and AI recommendations off the actuator network.
 
 ## Trust and access
 
@@ -14,7 +14,7 @@ AIRobot is a maintenance reference project. The robot controller retains respons
 | Archive writer | Create and verify evidence at the dedicated container. | Changing or unlocking retention policy. |
 | Build and site identities | A dedicated release identity can publish approved images. The cluster needs pull access only. | Push permissions on the site and cloud credentials in verification CI. |
 
-Use a separate identity and network path for each responsibility. Configure private routing and DNS for the registry and archive. The supplied Azure template disables public network access. Decide how the approval flow reaches private storage before provisioning it. A managed identity does not create that route.
+Test access from the machine that will actually write the archive. The Azure template disables public access, so even a correctly authorized flow can fail if its connector can't resolve or reach the private endpoint. Check private DNS and routing for both the archive and the registry, and keep their identities separate.
 
 ## Protect the data
 

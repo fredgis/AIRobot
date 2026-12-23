@@ -2,7 +2,7 @@
 
 [Maintenance](04-maintenance.md) · [All guides](README.md) · [Operations](OPERATIONS.md)
 
-The repository keeps the original two ONNX files so you can reproduce the original detector before changing it. The Python trainer builds a smaller candidate. It does not recreate the original network's weights. The interface between a model and a gateway stays the same.
+Keep the original detector as a baseline. The Python trainer builds a smaller network with different weights, but both models take the same 60 rows and return the same shape. You can run the same recording through each without changing the gateway.
 
 ## Check the shipped pair
 
@@ -23,7 +23,7 @@ Open [ReviewAndTrain.ipynb](../fabric/notebooks/ReviewAndTrain.ipynb) in Jupyter
 {'confirmed': 1, 'falseAlarm': 0, 'unreviewed': 0}
 ```
 
-The join uses the episode ID of the **third** high window. Sixty-seven high windows in one sustained run still represent one review. If the same report arrives twice, count it once. If reports for one key disagree, stop and resolve the discrepancy. Missing reports are `unreviewed`; they do not prove the drill ran normally.
+Join the report to the third high window using `episodeId`. Joining to every high minute would count one technician's finding 67 times. The notebook ignores identical reports and stops if two reports disagree. A missing report stays `unreviewed`, since nobody has confirmed what happened to the drill.
 
 For a later Fabric run:
 
@@ -65,7 +65,7 @@ python -m ml.verify --models .local/candidates/trial-v1 --events .local/candidat
 
 Evaluate candidate and baseline on an independent period. Compare false alarms per operating hour, missed confirmed failures and time between alert and intervention. Include repairs that **never generated an alert**. Work orders created only by the previous model cannot establish recall. The single simulated incident cannot establish field accuracy.
 
-## Release gate
+## Before a model goes to the factory
 
 The [verification workflow](../.github/workflows/verify.yml) runs tests and builds a local image. It has no publishing step or deployment credentials. A model release is a separate decision:
 
